@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guardian del Centro de Datos</title>
+
+  
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  
+  <link rel="stylesheet" href="styles.css">
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+
+  <header class="bg-primary text-white text-center py-4 shadow-sm mb-4">
+    <h1 class="mb-0">Guardian del Centro de Datos</h1>
+  </header>
+
+  <main class="container mb-5">
+
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h4 mb-4">Generación de datos</h2>
+
+        <div class="mb-3">
+          <label for="nombreTecnico" class="form-label">Nombre del técnico</label>
+          <input type="text" id="nombreTecnico" class="form-control" placeholder="Ej: Juan Pérez">
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="cantidad" class="form-label">Número de servidores</label>
+            <input type="number" id="cantidad" class="form-control" min="1" value="5">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="semilla" class="form-label">Seed</label>
+            <input type="number" id="semilla" class="form-control" value="123">
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <button id="btnGenerar" class="btn btn-primary">Generar datos</button>
+          <button id="btnAnalizar" class="btn btn-success">Analizar</button>
+        </div>
+
+        <p class="text-muted mt-3 mb-0">
+          La misma seed genera los mismos datos. Una seed distinta genera datos distintos.
+        </p>
+      </div>
+    </section>
+
+    <section class="row g-3 mb-4">
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">Total analizados</h3>
+            <p id="totalRegistros" class="fs-4 fw-bold mb-0">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">OK</h3>
+            <p id="conteoOk" class="fs-4 fw-bold text-success mb-0">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">Advertencia</h3>
+            <p id="conteoAdvertencia" class="fs-4 fw-bold text-warning mb-0">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">Crítico</h3>
+            <p id="conteoCritico" class="fs-4 fw-bold text-danger mb-0">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">Promedio CPU</h3>
+            <p id="promedioCpu" class="fs-4 fw-bold mb-0">0%</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-2">
+        <div class="card text-center shadow-sm h-100">
+          <div class="card-body">
+            <h3 class="h6">Máx. temperatura</h3>
+            <p id="maxTemp" class="fs-4 fw-bold mb-0">0°C</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h4 mb-3">Resultados por servidor</h2>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped table-hover align-middle text-center">
+            <thead class="table-primary">
+              <tr>
+                <th>ID</th>
+                <th>CPU (%)</th>
+                <th>Energía (W)</th>
+                <th>Temperatura (°C)</th>
+                <th>Exceso energía</th>
+                <th>Estado</th>
+                <th>Procesos restantes</th>
+              </tr>
+            </thead>
+            <tbody id="tablaResultados">
+              <tr>
+                <td colspan="7" class="text-muted">Aún no hay datos generados</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h2 class="h4 mb-3">Estados del sistema</h2>
+            <canvas id="graficoEstados"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <h2 class="h4 mb-3">Temperatura por servidor</h2>
+            <canvas id="graficoTemperaturas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card shadow-sm">
+      <div class="card-body">
+        <h2 class="h4 mb-3">Reporte final</h2>
+        <div id="reporteFinal">
+          <p class="mb-0 text-muted">No hay análisis disponible todavía.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- JS  -->
+  <script src="script.js"></script>
+</body>
+</html>

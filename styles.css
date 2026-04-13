@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #1f2937;
+}
+
+header {
+  background: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+}
+
+header p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.contenedor {
+  width: 92%;
+  max-width: 1200px;
+  margin: 24px auto 40px;
+}
+
+.tarjeta {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  color: #1e3a8a;
+}
+
+.fila {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.grupo-formulario {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.grupo-formulario label {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.grupo-formulario input {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.nota {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.metricas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.metrica {
+  text-align: center;
+}
+
+.metrica h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.metrica p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+  color: #1e3a8a;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #e8eefc;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 14px;
+}
+
+.vacio {
+  color: #64748b;
+  padding: 18px;
+}
+
+.estado-ok {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.estado-advertencia {
+  color: #b45309;
+  font-weight: bold;
+}
+
+.estado-critico {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+.graficos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+canvas {
+  width: 100% !important;
+  max-height: 320px;
+}
+
+#reporteFinal p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .graficos-grid {
+    grid-template-columns: 1fr;
+  }
+}
